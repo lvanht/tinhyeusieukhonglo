@@ -148,7 +148,7 @@
         display: block;
       }
 
-      /* ===== GIAO DIỆN NỀN HỒNG + TRÁI TIM ẢNH + NỐT NHẠC ===== */
+      /* ===== GIAO DIỆN NỀN HỒNG + ẢNH + NỐT NHẠC ===== */
       .photo-overlay {
         position: fixed;
         inset: 0;
@@ -200,7 +200,7 @@
         }
       }
 
-      .heart-stage {
+      .photo-stage {
         position: relative;
         z-index: 2;
         display: flex;
@@ -209,33 +209,36 @@
         gap: 18px;
       }
 
-      .heart-frame {
-        width: 280px;
+      .photo-frame {
+        width: 260px;
         height: 260px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        animation: pulseHeart 1.25s infinite ease-in-out;
-        filter: drop-shadow(0 16px 28px rgba(194, 24, 91, 0.45));
+        border-radius: 28px;
+        padding: 6px;
+        background: #d81b60;
+        animation: pulseGlow 1.3s infinite ease-in-out;
+        box-shadow: 0 16px 34px rgba(194, 24, 91, 0.45);
       }
 
-      @keyframes pulseHeart {
+      @keyframes pulseGlow {
         0%, 100% {
           transform: scale(1);
-          filter: drop-shadow(0 12px 24px rgba(194, 24, 91, 0.4));
+          box-shadow: 0 12px 26px rgba(194, 24, 91, 0.4);
         }
         50% {
-          transform: scale(1.09);
-          filter: drop-shadow(0 20px 36px rgba(216, 27, 96, 0.75));
+          transform: scale(1.04);
+          box-shadow: 0 20px 40px rgba(216, 27, 96, 0.78);
         }
       }
 
-      .heart-svg {
+      .photo-frame img {
         width: 100%;
         height: 100%;
+        object-fit: cover;
+        border-radius: 22px;
+        display: block;
       }
 
-      .heart-caption {
+      .photo-caption {
         font-size: 20px;
         font-weight: 700;
         color: #fff;
@@ -285,35 +288,12 @@
     <section class="photo-overlay" id="photoOverlay">
       <div class="notes-layer" id="notesLayer"></div>
 
-      <div class="heart-stage">
-        <div class="heart-frame">
-          <svg class="heart-svg" viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <clipPath id="heartClip">
-                <path d="M100 172 C100 172 18 118 18 62 C18 32 42 12 68 12 C84 12 95 22 100 32 C105 22 116 12 132 12 C158 12 182 32 182 62 C182 118 100 172 100 172 Z" />
-              </clipPath>
-            </defs>
-
-            <!-- Viền trái tim màu hồng đậm -->
-            <path
-              d="M100 178 C100 178 10 120 10 60 C10 26 37 4 66 4 C84 4 95 15 100 26 C105 15 116 4 134 4 C163 4 190 26 190 60 C190 120 100 178 100 178 Z"
-              fill="#d81b60"
-            />
-
-            <!-- Ảnh của Hân nằm trong trái tim -->
-            <image
-              href="han.jpg"
-              x="12"
-              y="8"
-              width="176"
-              height="170"
-              preserveAspectRatio="xMidYMid slice"
-              clip-path="url(#heartClip)"
-            />
-          </svg>
+      <div class="photo-stage">
+        <div class="photo-frame">
+          <img src="han.jpg" alt="Ảnh của Hân" />
         </div>
 
-        <div class="heart-caption">Gia Hân đáng yêu nhất 💗</div>
+        <div class="photo-caption">Gia Hân đáng yêu nhất 💗</div>
         <button class="close-btn" id="closePhotoBtn">Quay lại</button>
       </div>
     </section>
