@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tình Yêu Siêu Khổng Lồ</title>
+    <title>Gửi Gia Hân</title>
     <style>
       * {
         box-sizing: border-box;
@@ -18,100 +18,182 @@
         justify-content: center;
         padding: 20px;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: linear-gradient(135deg, #1a1025 0%, #2d1b4e 50%, #140c1f 100%);
-        color: #f8f5ff;
+        background: radial-gradient(circle at top, #3b1838 0%, #1b0d24 55%, #0e0714 100%);
+        color: #fff6fa;
+        overflow-x: hidden;
       }
 
       .card {
         width: 100%;
-        max-width: 420px;
-        padding: 36px 28px;
+        max-width: 440px;
+        padding: 36px 26px;
         text-align: center;
-        border-radius: 24px;
+        border-radius: 26px;
         background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        backdrop-filter: blur(12px);
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 192, 217, 0.25);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        letter-spacing: 0.4px;
+        color: #ffd6e7;
+        background: rgba(255, 128, 171, 0.16);
+        margin-bottom: 18px;
       }
 
       .heart {
-        font-size: 56px;
+        font-size: 60px;
+        line-height: 1;
+        margin-bottom: 14px;
         display: inline-block;
-        margin-bottom: 16px;
-        animation: beat 1.2s infinite ease-in-out;
+        animation: beat 1.25s infinite ease-in-out;
         user-select: none;
       }
 
       @keyframes beat {
         0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.16); }
+        50% { transform: scale(1.18); }
       }
 
       h1 {
-        font-size: 26px;
-        margin-bottom: 12px;
-        background: linear-gradient(90deg, #ff9a9e, #fecfef, #fbc2eb);
+        font-size: 28px;
+        margin-bottom: 10px;
+        background: linear-gradient(90deg, #ff9ebb, #ffd6e7, #fff0f6);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
       }
 
-      p {
+      .subtitle {
         font-size: 15px;
-        line-height: 1.6;
-        color: #e4d9f5;
+        line-height: 1.65;
+        color: #f3dce7;
         margin-bottom: 24px;
       }
 
+      .actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
       button {
-        padding: 12px 24px;
+        padding: 12px 20px;
         border: none;
         border-radius: 999px;
-        font-size: 15px;
+        font-size: 14px;
         font-weight: 600;
-        color: #1a1025;
-        background: linear-gradient(90deg, #ff9a9e, #fad0c4);
         cursor: pointer;
         transition: transform 0.15s ease, opacity 0.15s ease;
       }
 
       button:active {
         transform: scale(0.96);
-        opacity: 0.9;
       }
 
-      #message {
-        margin-top: 18px;
-        min-height: 24px;
+      .btn-primary {
+        color: #260b1d;
+        background: linear-gradient(90deg, #ff8fab, #ffc2d1);
+      }
+
+      .btn-secondary {
+        color: #ffe5ef;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .note {
+        margin-top: 20px;
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(0, 0, 0, 0.22);
+        border: 1px solid rgba(255, 192, 217, 0.16);
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: #ffe8f1;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .letter {
+        display: none;
+        margin-top: 14px;
+        padding: 18px;
+        border-radius: 18px;
+        text-align: left;
+        background: rgba(255, 240, 246, 0.08);
+        border: 1px dashed rgba(255, 182, 210, 0.4);
         font-size: 14px;
-        color: #ffd1dc;
+        line-height: 1.75;
+        color: #fff2f7;
+      }
+
+      .letter.show {
+        display: block;
       }
     </style>
   </head>
   <body>
     <main class="card">
-      <div class="heart">❤️</div>
-      <h1>Tình Yêu Siêu Khổng Lồ</h1>
-      <p>Trang web đầu tiên deploy từ GitHub lên Netlify.</p>
-      <button id="btn">Bấm vào đây</button>
-      <div id="message"></div>
+      <div class="tag">Dành riêng cho Gia Hân</div>
+      <div class="heart" id="heart">💖</div>
+      <h1>Gia Hân ơi,</h1>
+      <p class="subtitle">
+        Trang nhỏ này được làm ra chỉ để lưu giữ vài điều thật lòng mình muốn nói với cậu.
+      </p>
+
+      <div class="actions">
+        <button class="btn-primary" id="quoteBtn">Đổi lời nhắn</button>
+        <button class="btn-secondary" id="letterBtn">Mở bức thư</button>
+      </div>
+
+      <div class="note" id="note">
+        Cảm ơn Gia Hân vì đã xuất hiện và làm những ngày bình thường trở nên đáng mong chờ hơn.
+      </div>
+
+      <div class="letter" id="letter">
+        <strong>Gửi Gia Hân,</strong><br /><br />
+        Mình không giỏi nói những câu quá hoa mỹ, nhưng thật sự rất trân trọng từng khoảnh khắc nói chuyện cùng cậu.
+        Mong rằng hôm nay của Gia Hân luôn nhẹ nhàng, vui vẻ và có nhiều lý do để mỉm cười.
+      </div>
     </main>
 
     <script>
-      const quotes = [
-        "Hôm nay của bạn thế nào?",
-        "Gửi một chút năng lượng tích cực ở đây ✨",
-        "Web chạy ngon rồi, bắt đầu độ giao diện thôi!",
-        "Đổi chữ trong file index.html là web tự cập nhật."
+      const notes = [
+        "Cảm ơn Gia Hân vì đã xuất hiện và làm những ngày bình thường trở nên đáng mong chờ hơn.",
+        "Nếu hôm nay hơi mệt, nhớ nghỉ ngơi một chút nhé — Gia Hân xứng đáng được chiều chuộng.",
+        "Mỗi lần thấy tin nhắn từ cậu là tâm trạng mình tự dưng sáng bừng lên.",
+        "Hy vọng trang web nhỏ này làm Gia Hân mỉm cười được ít nhất một lần."
       ];
 
-      let index = 0;
-      const btn = document.getElementById("btn");
-      const msg = document.getElementById("message");
+      const hearts = ["💖", "💘", "🌷", "✨", "🫶"];
+      let noteIdx = 0;
+      let heartIdx = 0;
 
-      btn.addEventListener("click", () => {
-        msg.textContent = quotes[index];
-        index = (index + 1) % quotes.length;
+      const noteEl = document.getElementById("note");
+      const heartEl = document.getElementById("heart");
+      const letterEl = document.getElementById("letter");
+      const quoteBtn = document.getElementById("quoteBtn");
+      const letterBtn = document.getElementById("letterBtn");
+
+      quoteBtn.addEventListener("click", () => {
+        noteIdx = (noteIdx + 1) % notes.length;
+        heartIdx = (heartIdx + 1) % hearts.length;
+        noteEl.textContent = notes[noteIdx];
+        heartEl.textContent = hearts[heartIdx];
+      });
+
+      letterBtn.addEventListener("click", () => {
+        const isOpen = letterEl.classList.toggle("show");
+        letterBtn.textContent = isOpen ? "Đóng bức thư" : "Mở bức thư";
       });
     </script>
   </body>
