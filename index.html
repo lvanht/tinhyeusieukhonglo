@@ -23,10 +23,52 @@
           radial-gradient(circle at 86% 82%, rgba(255, 138, 178, 0.45) 0%, transparent 48%),
           linear-gradient(155deg, #fff0f6 0%, #ffd8e8 50%, #f9c7de 100%);
         color: #5c1b3a;
-        overflow-x: hidden;
+        overflow: hidden;
+      }
+
+      /* ===== TRÁI TIM BAY NGẪU NHIÊN TRÊN GIAO DIỆN CHÍNH ===== */
+      .ambient-hearts {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .ambient-heart {
+        position: absolute;
+        color: rgba(230, 62, 125, 0.55);
+        text-shadow: 0 4px 12px rgba(255, 105, 160, 0.35);
+        user-select: none;
+        will-change: transform, opacity;
+        animation: chaosHeart var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+      }
+
+      @keyframes chaosHeart {
+        0% {
+          transform: translate3d(0, 0, 0) rotate(var(--r0, 0deg)) scale(var(--s0, 0.8));
+          opacity: 0;
+        }
+        18% {
+          opacity: var(--op, 0.72);
+        }
+        45% {
+          transform: translate3d(var(--dx1, 45px), var(--dy1, -120px), 0) rotate(var(--r1, 38deg)) scale(var(--s1, 1.15));
+          opacity: var(--op, 0.72);
+        }
+        75% {
+          transform: translate3d(var(--dx2, -55px), var(--dy2, -260px), 0) rotate(var(--r2, -28deg)) scale(var(--s2, 0.92));
+          opacity: calc(var(--op, 0.72) * 0.85);
+        }
+        100% {
+          transform: translate3d(var(--dx3, 25px), var(--dy3, -440px), 0) rotate(var(--r3, 65deg)) scale(0.6);
+          opacity: 0;
+        }
       }
 
       .card {
+        position: relative;
+        z-index: 1;
         width: 100%;
         max-width: 440px;
         padding: 36px 26px;
@@ -269,6 +311,8 @@
     </style>
   </head>
   <body>
+    <div class="ambient-hearts" id="ambientHeartsLayer" aria-hidden="true"></div>
+
     <main class="card">
       <div class="tag">Web này bí mậttt</div>
       <div class="heart" id="heart">🐱</div>
@@ -336,6 +380,52 @@
         const isOpen = letterEl.classList.toggle("show");
         letterBtn.textContent = isOpen ? "Đóng bức thư" : "Mở bức thư";
       });
+
+      // Trái tim bay lung tung không theo quy luật trên giao diện chính
+      const ambientLayer = document.getElementById("ambientHeartsLayer");
+      const ambientSymbols = ["♥", "♡", "💕", "💗", "🩷", "💓"];
+
+      function rand(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function createAmbientHeart() {
+        const el = document.createElement("span");
+        el.className = "ambient-heart";
+        el.textContent = ambientSymbols[Math.floor(Math.random() * ambientSymbols.length)];
+
+        const dur = rand(5.5, 12.5);
+        const delay = rand(-10, 0);
+        const dx1 = rand(-130, 130);
+        const dx2 = rand(-160, 160);
+        const dx3 = rand(-190, 190);
+
+        el.style.left = rand(-5, 100) + "%";
+        el.style.top = rand(35, 112) + "%";
+        el.style.fontSize = rand(14, 34) + "px";
+        el.style.setProperty("--dur", dur.toFixed(2) + "s");
+        el.style.setProperty("--delay", delay.toFixed(2) + "s");
+        el.style.setProperty("--op", rand(0.35, 0.85).toFixed(2));
+        el.style.setProperty("--r0", rand(-75, 75).toFixed(0) + "deg");
+        el.style.setProperty("--r1", rand(-110, 110).toFixed(0) + "deg");
+        el.style.setProperty("--r2", rand(-140, 140).toFixed(0) + "deg");
+        el.style.setProperty("--r3", rand(-180, 180).toFixed(0) + "deg");
+        el.style.setProperty("--s0", rand(0.55, 1.05).toFixed(2));
+        el.style.setProperty("--s1", rand(0.85, 1.35).toFixed(2));
+        el.style.setProperty("--s2", rand(0.65, 1.2).toFixed(2));
+        el.style.setProperty("--dx1", dx1.toFixed(0) + "px");
+        el.style.setProperty("--dy1", rand(-220, -70).toFixed(0) + "px");
+        el.style.setProperty("--dx2", dx2.toFixed(0) + "px");
+        el.style.setProperty("--dy2", rand(-420, -210).toFixed(0) + "px");
+        el.style.setProperty("--dx3", dx3.toFixed(0) + "px");
+        el.style.setProperty("--dy3", rand(-680, -420).toFixed(0) + "px");
+
+        ambientLayer.appendChild(el);
+      }
+
+      for (let i = 0; i < 26; i++) {
+        createAmbientHeart();
+      }
 
       // Xử lý mở/đóng giao diện ảnh & tạo nốt nhạc bay lên
       const openPhotoBtn = document.getElementById("openPhotoBtn");
