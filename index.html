@@ -257,7 +257,19 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 18px;
+        gap: 16px;
+        width: 100%;
+        max-width: 360px;
+      }
+
+      .photo-counter {
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #c2185b;
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow: 0 6px 16px rgba(163, 18, 71, 0.18);
       }
 
       .photo-frame {
@@ -297,16 +309,31 @@
         text-align: center;
       }
 
-      .close-btn {
-        position: relative;
-        z-index: 2;
-        margin-top: 8px;
-        padding: 10px 22px;
+      .photo-nav {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .nav-btn {
+        padding: 10px 18px;
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.92);
         color: #c2185b;
         font-weight: 700;
-        box-shadow: 0 8px 20px rgba(163, 18, 71, 0.25);
+        box-shadow: 0 8px 20px rgba(163, 18, 71, 0.22);
+      }
+
+      .close-btn {
+        position: relative;
+        z-index: 2;
+        padding: 10px 22px;
+        border-radius: 999px;
+        background: rgba(163, 18, 71, 0.85);
+        color: #fff;
+        font-weight: 700;
+        box-shadow: 0 8px 20px rgba(163, 18, 71, 0.28);
       }
     </style>
   </head>
@@ -342,11 +369,19 @@
       <div class="notes-layer" id="notesLayer"></div>
 
       <div class="photo-stage">
+        <div class="photo-counter" id="photoCounter">1 / 3</div>
+
         <div class="photo-frame">
-          <img src="han.jpg" alt="Ảnh của Hân" />
+          <img id="photoImg" src="han.jpg" alt="Ảnh của Hân" />
         </div>
 
-        <div class="photo-caption">Vai Ca Nhoo</div>
+        <div class="photo-caption" id="photoCaption">Vai Ca Nhoo</div>
+
+        <div class="photo-nav">
+          <button class="nav-btn" id="prevPhotoBtn">← Ảnh trước</button>
+          <button class="nav-btn" id="nextPhotoBtn">Ảnh tiếp theo →</button>
+        </div>
+
         <button class="close-btn" id="closePhotoBtn">Quay lại</button>
       </div>
     </section>
@@ -359,7 +394,7 @@
         " Sự thật 4: Han xinh gai s1tg"
       ];
 
-      const hearts = ["🐱", "🧸", "🌷", "😺", "🫶"];
+      const hearts = ["💖", "💘", "🌷", "✨", "🫶"];
       let noteIdx = 0;
       let heartIdx = 0;
 
@@ -427,6 +462,37 @@
         createAmbientHeart();
       }
 
+      // Danh sách ảnh của Hân (upload thêm han2.jpg, han3.jpg lên repo GitHub)
+      const photos = [
+        { src: "han.jpg", caption: "Vai Ca Nhoo" },
+        { src: "han2.jpg", caption: "Tấm này cũng dính thính 💗" },
+        { src: "han3.jpg", caption: "Hết ảnh rồi nhưng vẫn thích ✨" }
+      ];
+      let photoIdx = 0;
+
+      const photoImg = document.getElementById("photoImg");
+      const photoCaption = document.getElementById("photoCaption");
+      const photoCounter = document.getElementById("photoCounter");
+      const prevPhotoBtn = document.getElementById("prevPhotoBtn");
+      const nextPhotoBtn = document.getElementById("nextPhotoBtn");
+
+      function renderPhoto() {
+        const current = photos[photoIdx];
+        photoImg.src = current.src;
+        photoCaption.textContent = current.caption;
+        photoCounter.textContent = `${photoIdx + 1} / ${photos.length}`;
+      }
+
+      nextPhotoBtn.addEventListener("click", () => {
+        photoIdx = (photoIdx + 1) % photos.length;
+        renderPhoto();
+      });
+
+      prevPhotoBtn.addEventListener("click", () => {
+        photoIdx = (photoIdx - 1 + photos.length) % photos.length;
+        renderPhoto();
+      });
+
       // Xử lý mở/đóng giao diện ảnh & tạo nốt nhạc bay lên
       const openPhotoBtn = document.getElementById("openPhotoBtn");
       const closePhotoBtn = document.getElementById("closePhotoBtn");
@@ -450,6 +516,8 @@
       }
 
       openPhotoBtn.addEventListener("click", () => {
+        photoIdx = 0;
+        renderPhoto();
         photoOverlay.classList.add("active");
         for (let i = 0; i < 8; i++) {
           setTimeout(spawnMusicNote, i * 250);
